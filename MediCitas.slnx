@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MediCitas.Tests/MediCitas.Tests.csproj" />
+  <Project Path="MediCitas/MediCitas.csproj" />
+</Solution>
