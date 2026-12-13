@@ -98,5 +98,21 @@ namespace MediCitas.Tests
             // Act & Assert
             Assert.Throws<ArgumentNullException>(() => gestor.CambiarEstrategia(null!));
         }
+
+        [Fact]
+        public void CP08_NotificarPaciente_DestinatarioConEspacios_DebeRecortarEspacios()
+        {
+            // Arrange
+            var sw = new StringWriter();
+            Console.SetOut(sw);
+            var gestor = new GestorNotificacionesCita(new SmtpEmailStrategy());
+
+            // Act
+            gestor.NotificarPaciente("  paciente@mail.com  ", "Cita 11:00 AM");
+            var salida = sw.ToString().Trim();
+
+            // Assert
+            Assert.Contains("[EMAIL SMTP] Para: paciente@mail.com | Mensaje: Recordatorio/Confirmación MediCitas: Cita 11:00 AM", salida);
+        }
     }
 }
