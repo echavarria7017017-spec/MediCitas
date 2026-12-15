@@ -113,6 +113,26 @@ namespace MediCitas.Tests
 
             // Assert
             Assert.Contains("[EMAIL SMTP] Para: paciente@mail.com | Mensaje: Recordatorio/Confirmación MediCitas: Cita 11:00 AM", salida);
-        }
-    }
+            // Assert
+            Assert.Contains("[EMAIL SMTP] Para: paciente@mail.com | Mensaje: Recordatorio/Confirmación MediCitas: Cita 11:00 AM", salida);
+        } // <-- Aquí termina CP08
+
+        [Fact]
+        public void CP09_NotificarPaciente_EstrategiaWhatsApp_DebeIncluirDestinoYMensaje()
+        {
+            // Arrange
+            var sw = new StringWriter();
+            Console.SetOut(sw);
+            var gestor = new GestorNotificacionesCita(new WhatsAppStrategy());
+
+            // Act
+            gestor.NotificarPaciente("8095551234", "Cita 02:30 PM");
+            var salida = sw.ToString().Trim();
+
+            // Assert
+            Assert.Contains("8095551234", salida);
+            Assert.Contains("Cita 02:30 PM", salida);
+        } 
+    } 
 }
+    
